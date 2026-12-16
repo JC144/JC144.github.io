@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://jc.vasselon.com/en/rss.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>Yook - Beyond AI Slop</title>
+      <link>https://jc.vasselon.com/en/articles/Yook/</link>
+      <guid isPermaLink="true">https://jc.vasselon.com/en/articles/Yook/</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>I built a Game Boy Game from scratch with AI. My workflow, the focus on small things.</description>
+    </item>
+    <item>
       <title>Could Customer Support Save a Company in the Age of AI?</title>
       <link>https://jc.vasselon.com/en/articles/could-customer-support-save-a-company-in-the-age-of-ai/</link>
       <guid isPermaLink="true">https://jc.vasselon.com/en/articles/could-customer-support-save-a-company-in-the-age-of-ai/</guid>

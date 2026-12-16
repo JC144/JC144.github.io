@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eae8e5">
+  
+  
+  
+<title>Yook - Comment aller plus loin que l&#39;AI Slop · Jean-Christophe VASSELON</title>
+<meta name="description" content="Construire un jeu Game Boy de 0 avec l&#39;IA, le process, le souci du détail.">
+<link rel="canonical" href="https://jc.vasselon.com/articles/Yook/">
+<link rel="alternate" hreflang="fr" href="https://jc.vasselon.com/articles/Yook/">
+<link rel="alternate" hreflang="en" href="https://jc.vasselon.com/en/articles/Yook/">
+
+<link rel="alternate" hreflang="x-default" href="https://jc.vasselon.com/articles/Yook/">
+<link rel="alternate" type="application/rss+xml" title="Flux RSS des articles" href="/rss.xml">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:site_name" content="Jean-Christophe VASSELON">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Yook - Comment aller plus loin que l&#39;AI Slop">
+<meta property="og:description" content="Construire un jeu Game Boy de 0 avec l&#39;IA, le process, le souci du détail.">
+<meta property="og:url" content="https://jc.vasselon.com/articles/Yook/">
+<meta property="og:image" content="https://jc.vasselon.com/assets/escalier-corail.jpg">
+<meta property="og:image:alt" content="Un escalier en béton devant un disque corail.">
+<meta property="article:published_time" content="2026-12-15T00:00:00.000Z">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","name":"Yook - Comment aller plus loin que l'AI Slop","description":"Construire un jeu Game Boy de 0 avec l'IA, le process, le souci du détail.","url":"https://jc.vasselon.com/articles/Yook/","inLanguage":"fr","headline":"Yook - Comment aller plus loin que l'AI Slop","datePublished":"2026-12-15T00:00:00.000Z","author":{"@type":"Person","@id":"https://jc.vasselon.com/experiences/#person","name":"Jean-Christophe VASSELON","url":"https://jc.vasselon.com/experiences/","sameAs":["https://www.linkedin.com/in/jvasselon/","https://github.com/JC144","https://x.com/JCVasselon"]},"mainEntityOfPage":"https://jc.vasselon.com/articles/Yook/"}</script>
+
+  <link rel="stylesheet" href="/assets/styles.css">
+  
+    <link rel="expect" href="#contenu" blocking="render">
+  
+  <script src="/assets/navigation-transitions.js" blocking="render"></script>
+  <script src="/assets/tilt.js" defer=""></script>
+</head>
+<body class="page-articles">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header" id="haut">
+    <nav class="frame" aria-label="Navigation principale">
+      <div class="brand-row">
+        <a class="brand" href="/" aria-label="Jean-Christophe VASSELON, Accueil">Jean-Christophe<br>VASSELON</a>
+        
+          <a class="language-switch" href="/en/articles/Yook/" lang="en" hreflang="en" aria-label="Read this page in English">EN</a>
+        
+      </div>
+      <div class="pivot">
+        
+          <a href="/">Accueil</a>
+        
+          <a href="/projets/">Projets</a>
+        
+          <a href="/articles/" aria-current="location">Articles</a>
+        
+          <a href="/experiences/">Expériences</a>
+        
+      </div>
+    </nav>
+    
+  </header>
+  <main id="contenu" tabindex="-1">
+    <article class="frame detail-page">
+  <header class="detail-heading" data-enter-block="" style="--enter-index: 0">
+    <div class="detail-meta">
+      
+        <time class="metadata" datetime="2026-12-15">15 décembre 2026</time>
+      
+    </div>
+    <h1>Yook - Comment aller plus loin que l&#39;AI Slop</h1>
+    <p class="page-lead">Construire un jeu Game Boy de 0 avec l&#39;IA, le process, le souci du détail.</p>
+    
+  </header>
+  <div class="article-body"><div data-enter-block="with-previous" style="--enter-index: 0"><p>J'ai fait un <a href="https://github.com/JC144/Yook">Overcooked-like sur Game Boy Color.</a></p>
+<p>Le postulat de départ était de faire un <em>demake</em> d'Overcooked, une version de ce jeu Switch compatible avec une console ancienne.
+L'objectif était de voir ce que l'IA, Astra 6.3 dans le cas présent, pouvait faire avec une techno plus ancienne et des contraintes fortes, dans un domaine que je connais peu, celui du développement de jeux vidéo.</p>
+<p>Première étape, lancer un prototype avec un seul niveau pour tester les outils et la mise en place du projet de bout en bout.
+Je demande la réalisation d'une spécification que je valide en amont pour vérifier les outils proposés et la structure du jeu.</p>
+<p>La création d'un projet GB Studio, un framework moderne pour le développement de jeux Game Boy, se passe plutôt bien.
+L'assistant peut tester le jeu directement en contrôlant PyBoy, un émulateur Game Boy en Python.</p>
+<p>Le premier rendu est jouable, mais le rendu IA, c'est souvent bien de loin. Vous l'avez sûrement remarqué en voyant une démo sur les réseaux sociaux puis en l'essayant réellement.
+Dans mon cas, le gameplay est peu lisible.
+On a donc retravaillé les sprites. Je demande la conception d'un éditeur pour faire certaines corrections plus facilement moi-même.
+Dans le cas présent, l'IA remplace difficilement un vrai graphiste. Les contraintes liées à la réalisation d'un dessin sur quelques pixels sont trop fortes pour ce modèle. Peut-être que d'autres solutions existent, mais le rendu actuel ne me satisfait pas complètement.</p>
+<p>On itère ensuite pour la création des menus et d'autres niveaux.
+C'est là qu'on ressent beaucoup l'effet AI slop, ce besoin de surcharger de détails, de rajouter ces gouttes ' ' ' un peu partout, de surindiquer les actions à réaliser sur tous les écrans.
+Je cadre un peu plus mes prompts pour rester minimaliste et léger. On fait beaucoup d'allers-retours, écran par écran.</p>
+<p>Avec la création d'autres niveaux, je ressens un glissement sur l'architecture. J'ai l'impression que l'assistant ne mutualise pas les assets, mais qu'il me reconstruit presque un jeu par niveau. Je me note ce point pour le reprendre lors de l'audit final.</p>
+<p>Le jeu commence à prendre forme, mais il reste toujours un peu « froid ». En tâtonnant, je propose à l'IA de rajouter du « juice », ce concept qui fait qu'un jeu est organique avec un peu plus d'animation, de sound design, de microdétails.
+L'assistant me propose quelques éléments. Il y a du mieux, mais on perd beaucoup sur le diégétique. À nouveau, on itère écran par écran pour garder certaines animations et en sortir d'autres.</p>
+<p>Le son… J'ai honte, j'ai juste indiqué : « Compose le thème de ce jeu. »
+Le résultat est plutôt bon à mon oreille, mais je n'ai pas les compétences musicales pour juger. Comme je l'expliquerai en conclusion, c'est l'effet Dunning-Kruger qui s'applique. L'IA a ce défaut de proposer des choses convenables à ceux qui ne maîtrisent pas un sujet. Et c'est pour ça qu'on voit fleurir de si affreuses affiches dans nos rues.</p>
+<p>À la fin de la v1, j'ai lancé un audit général sur la qualité du code, la présence de code mort et les outils de débogage. Mes doutes sur la duplication de contenu par niveau se sont confirmés. On a lancé une boucle d'audit et de correction jusqu'à ce qu'il ne reste que des points mineurs.</p>
+<p>Il ne restait plus qu'à reprendre le README pour en faire un document réellement lisible par un humain et à séparer les documentations nécessaires aux agents dans les dossiers dédiés.</p>
+<p>En bonus, j'ai trouvé fun l'idée de générer un manuel à l'ancienne, et le rendu était plutôt bon !</p>
+<p>Pour conclure, le résultat est plutôt impressionnant en considérant le fait que je suis seul et que cela ne m'a pris globalement « que » 4 jours.
+Après… Dire « Je veux un jeu où je peux faire ça et ça » est devenu facile. Je retrouve cette sensation de mon apprentissage de l'informatique avec la création de jeux de rôle en console : « Et si on rajoutait de la magie ? Et si je faisais ce type de monstre ? » L'outil répond bien, le jeu se construit devant nos yeux.</p>
+<p>Mais derrière, c'est l'effet Dunning-Kruger. Moins on connaît un domaine, plus on surestime ses compétences. Un jeu, c'est du graphisme, du temps passé sur des interactions, du sound design, des règles à étudier et à travailler. Une expérience acquise au fil des années dans différents corps de métier. Je ne serai pas capable d'avoir ce degré de finition dans des domaines que je ne maîtrise pas et où, à la sortie, je ne trouverai pas le temps de m'impliquer assez longtemps.
+Sans l'IA, je n'aurais jamais envisagé de faire ce type de projet, c'est sûr. Mais sans l'opportunité d'y passer un peu de temps, aurais-je tant poussé les curseurs ?</p>
+<p>On voit de plus en plus de gens qui ont peur que l'IA remplace les graphistes et les développeurs. Mais est-ce que tout le monde est prêt à sacrifier son temps pour faire son propre produit moyen plutôt que de capitaliser sur des gens dont c'est l'expertise et qui vont proposer une réelle expérience de qualité ?</p>
+<p>J'ai bon espoir qu'en 2027, l'avalanche de contenus IA dans le jeu vidéo, la littérature et l'illustration se calme un peu et que les gens dont c'est le métier retrouvent leurs lettres de noblesse.</p>
+
+  </div></div>
+  
+    
+    
+    
+    
+      <nav class="article-nav" aria-label="Navigation entre les articles" data-enter-block="" style="--enter-index: 1">
+        
+          <a class="tilt-link" rel="prev" href="/articles/IA-Support/">
+            <span class="tilt-surface">
+              <span class="metadata"><span aria-hidden="true">←</span> Article précédent</span>
+              À l&#39;ère de l&#39;IA, est-ce que ce n&#39;est pas le support qui peut sauver une entreprise ?
+            </span>
+          </a>
+        
+        
+      </nav>
+    
+  
+</article>
+
+  </main>
+  <footer class="site-footer" data-enter-block="with-previous" style="--enter-index: 1">
+    <div class="frame footer-inner">
+      <span class="footer-name">Jean-Christophe<br>VASSELON</span>
+      <ul class="social-list" role="list" aria-label="Profils sociaux">
+  <!-- Bootstrap Icons (https://github.com/twbs/icons)
+The MIT License (MIT)
+
+Copyright (c) 2019-2024 The Bootstrap Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+-->
+
+  
+    
+      <li>
+        <a class="social-item" href="https://www.linkedin.com/in/jvasselon/" aria-label="LinkedIn">
+          
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248s-1.359.54-1.359 1.248c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.4V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"></path>
+</svg>
+
+          
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="social-item" href="https://github.com/JC144" aria-label="GitHub">
+          
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8"></path>
+</svg>
+
+          
+        </a>
+      </li>
+    
+  
+    
+      <li>
+        <a class="social-item" href="https://x.com/JCVasselon" aria-label="X">
+          
+            <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633zm-.86 13.028h1.36L4.323 2.145H2.865z"></path>
+</svg>
+
+          
+        </a>
+      </li>
+    
+  
+</ul>
+
+      <a class="back-top" href="#haut">Retour en haut <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+  <script src="/assets/footer.js" defer=""></script>
+</body>
+</html>
